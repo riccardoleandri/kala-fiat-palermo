@@ -1,0 +1,1474 @@
+<!DOCTYPE html>
+<html lang="it">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
+<title>Kala Flat — Palermo</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,300;9..144,400;9..144,600;9..144,800&family=Inter:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+<style>
+  :root{
+    --coral:#F97316;
+    --coral-deep:#C2410C;
+    --coral-soft:#FFF1E6;
+    --ink:#0B0B0C;
+    --ink-2:#1F1F22;
+    --grey-1:#6B6B70;
+    --grey-2:#A3A3A8;
+    --grey-3:#E6E4E0;
+    --paper:#FAF7F2;
+    --white:#FFFFFF;
+    --radius:18px;
+    --shadow-soft:0 1px 2px rgba(11,11,12,.04), 0 8px 24px rgba(11,11,12,.06);
+    --shadow-card:0 1px 2px rgba(11,11,12,.05), 0 12px 32px rgba(11,11,12,.08);
+  }
+  *{box-sizing:border-box;margin:0;padding:0;-webkit-tap-highlight-color:transparent}
+  html,body{background:var(--paper);color:var(--ink);font-family:'Inter',system-ui,sans-serif;font-size:16px;line-height:1.55;-webkit-font-smoothing:antialiased}
+  body{max-width:480px;margin:0 auto;min-height:100vh;position:relative;overflow-x:hidden;padding-bottom:120px}
+  a{color:inherit;text-decoration:none}
+  img{max-width:100%;display:block}
+
+  .topbar{position:sticky;top:0;z-index:50;background:rgba(250,247,242,.85);backdrop-filter:saturate(160%) blur(14px);-webkit-backdrop-filter:saturate(160%) blur(14px);padding:14px 20px;display:flex;align-items:center;justify-content:space-between;border-bottom:1px solid rgba(11,11,12,.06)}
+  .property-name{font-family:'Fraunces',serif;font-weight:600;font-size:15px;letter-spacing:-.01em;display:flex;align-items:center;gap:8px}
+  .property-name::before{content:"";width:6px;height:6px;background:var(--coral);border-radius:50%}
+  .lang-switcher{display:flex;gap:0;border:1px solid var(--grey-3);border-radius:99px;overflow:hidden;background:var(--white)}
+  .lang-btn{padding:6px 10px;font-size:11px;letter-spacing:.1em;color:var(--grey-1);text-transform:uppercase;font-weight:600;cursor:pointer;border:0;background:transparent;font-family:inherit;transition:all .15s}
+  .lang-btn.active{background:var(--ink);color:var(--white)}
+
+  .hero-img{height:240px;width:100%;background:url('https://images.unsplash.com/photo-1602176444802-6f0a866d4848?w=900&q=80&auto=format&fit=crop') center/cover;position:relative}
+  .hero-img::after{content:"";position:absolute;inset:0;background:linear-gradient(180deg,rgba(11,11,12,.1) 0%, rgba(250,247,242,.4) 70%, var(--paper) 100%)}
+  .hero-img-label{position:absolute;left:20px;bottom:18px;z-index:2;color:var(--white);font-size:11px;letter-spacing:.18em;text-transform:uppercase;font-weight:600;text-shadow:0 1px 3px rgba(0,0,0,.5)}
+
+  .hero{position:relative;padding:24px 20px 28px;background:var(--paper);overflow:hidden;margin-top:-30px;border-radius:24px 24px 0 0;z-index:2}
+  .hero::before{content:"";position:absolute;top:-80px;right:-60px;width:260px;height:260px;background:radial-gradient(circle at center, rgba(249,115,22,.18), transparent 65%);pointer-events:none}
+  .eyebrow{font-size:10px;letter-spacing:.28em;text-transform:uppercase;color:var(--coral-deep);font-weight:600;margin-bottom:14px;display:flex;align-items:center;gap:10px}
+  .eyebrow::before{content:"";width:24px;height:1px;background:var(--coral-deep)}
+  .hero h1{font-family:'Fraunces',serif;font-weight:300;font-size:38px;line-height:1.02;letter-spacing:-.02em;margin-bottom:18px}
+  .hero h1 b{font-weight:800;font-style:italic}
+  .hero p{color:var(--grey-1);font-size:15px;max-width:90%;margin-bottom:22px}
+  .host-card{display:flex;align-items:center;gap:12px;padding:14px;background:var(--white);border-radius:14px;box-shadow:var(--shadow-soft);border:1px solid var(--grey-3)}
+  .host-avatar{width:42px;height:42px;border-radius:50%;background:linear-gradient(135deg,#FDBA74,#F97316);display:grid;place-items:center;color:var(--white);font-family:'Fraunces',serif;font-weight:800;font-size:18px}
+  .host-info{flex:1}
+  .host-info .label{font-size:10px;letter-spacing:.2em;color:var(--grey-2);text-transform:uppercase}
+  .host-info .name{font-weight:600;font-size:14px}
+  .host-cta{font-size:12px;color:var(--coral-deep);font-weight:600;display:flex;align-items:center;gap:4px}
+
+  .gallery-section{padding:18px 20px 8px}
+  .gallery{display:grid;grid-template-columns:2fr 1fr;grid-template-rows:140px 140px;gap:6px;border-radius:var(--radius);overflow:hidden}
+  .gallery-item{background-size:cover;background-position:center;position:relative;cursor:pointer;transition:opacity .2s}
+  .gallery-item:active{opacity:.85}
+  .gallery-item.main{grid-row:1 / 3}
+  .g1{background-image:url('https://images.unsplash.com/photo-1522708323590-d24dbb6b0267?w=800&q=80&auto=format&fit=crop')}
+  .g2{background-image:url('https://images.unsplash.com/photo-1560448204-e02f11c3d0e2?w=500&q=80&auto=format&fit=crop')}
+  .g3{background-image:url('https://images.unsplash.com/photo-1505693416388-ac5ce068fe85?w=500&q=80&auto=format&fit=crop')}
+  .gallery-count{position:absolute;bottom:8px;right:8px;background:rgba(11,11,12,.7);color:var(--white);font-size:11px;padding:5px 10px;border-radius:99px;backdrop-filter:blur(4px);font-weight:500;letter-spacing:.03em}
+
+  .quick{padding:18px 20px 6px;display:grid;grid-template-columns:repeat(4,1fr);gap:10px}
+  .quick a{display:flex;flex-direction:column;align-items:center;gap:6px;padding:14px 6px;background:var(--white);border:1px solid var(--grey-3);border-radius:14px;text-align:center;transition:transform .15s ease, border-color .15s ease}
+  .quick a:active{transform:scale(.96);border-color:var(--coral)}
+  .quick svg{width:22px;height:22px;color:var(--ink)}
+  .quick span.qlabel{font-size:10.5px;color:var(--grey-1);line-height:1.2;font-weight:500}
+
+  .section{padding:24px 20px 8px}
+  .section-head{display:flex;align-items:baseline;justify-content:space-between;margin-bottom:14px}
+  .section-head h2{font-family:'Fraunces',serif;font-weight:600;font-size:22px;letter-spacing:-.01em}
+  .section-head .num{font-family:'Fraunces',serif;font-style:italic;color:var(--coral);font-size:14px;font-weight:400}
+  .section-desc{font-size:13px;color:var(--grey-1);margin-bottom:8px;max-width:90%}
+
+  .wifi{margin:0 20px;padding:22px;background:linear-gradient(135deg,var(--ink) 0%, var(--ink-2) 100%);color:var(--white);border-radius:var(--radius);position:relative;overflow:hidden;box-shadow:var(--shadow-card)}
+  .wifi::after{content:"";position:absolute;right:-40px;bottom:-40px;width:160px;height:160px;border:1px solid rgba(249,115,22,.25);border-radius:50%}
+  .wifi::before{content:"";position:absolute;right:-20px;bottom:-20px;width:100px;height:100px;border:1px solid rgba(249,115,22,.4);border-radius:50%}
+  .wifi .label{font-size:10px;letter-spacing:.28em;color:var(--coral);text-transform:uppercase;margin-bottom:8px;font-weight:600}
+  .wifi h3{font-family:'Fraunces',serif;font-weight:400;font-size:13px;color:var(--grey-2);margin-bottom:4px}
+  .wifi .ssid{font-family:'Fraunces',serif;font-size:20px;font-weight:600;margin-bottom:14px}
+  .wifi .pass{display:flex;align-items:center;justify-content:space-between;background:rgba(255,255,255,.06);border:1px dashed rgba(255,255,255,.2);padding:12px 14px;border-radius:10px;position:relative;z-index:2}
+  .wifi .pass code{font-family:'Inter',monospace;font-weight:600;letter-spacing:.06em;font-size:15px}
+  .copy-btn{background:var(--coral);color:var(--ink);border:0;padding:6px 12px;border-radius:99px;font-weight:600;font-size:11px;letter-spacing:.05em;cursor:pointer;text-transform:uppercase;font-family:inherit}
+  .copy-btn:active{transform:scale(.95)}
+
+  .steps{margin:0 20px;display:flex;flex-direction:column;gap:0}
+  .step{display:flex;gap:14px;padding:16px 0;border-bottom:1px solid var(--grey-3);position:relative}
+  .step:last-child{border-bottom:0}
+  .step-num{flex-shrink:0;width:34px;height:34px;border-radius:50%;background:var(--coral-soft);color:var(--coral-deep);display:grid;place-items:center;font-family:'Fraunces',serif;font-weight:800;font-size:14px}
+  .step-body h4{font-size:15px;font-weight:600;margin-bottom:3px}
+  .step-body p{font-size:13.5px;color:var(--grey-1);line-height:1.5}
+  .step-body .code-box{display:inline-block;margin-top:8px;padding:6px 10px;background:var(--ink);color:var(--coral);font-family:monospace;border-radius:6px;font-size:13px;letter-spacing:.1em}
+
+  .scroll-row{display:flex;gap:14px;overflow-x:auto;padding:4px 20px 18px;scroll-snap-type:x mandatory;-webkit-overflow-scrolling:touch}
+  .scroll-row::-webkit-scrollbar{display:none}
+  .place{flex:0 0 240px;scroll-snap-align:start;background:var(--white);border-radius:var(--radius);overflow:hidden;border:1px solid var(--grey-3);box-shadow:var(--shadow-soft)}
+  .place-img{height:140px;background-size:cover;background-position:center;position:relative;overflow:hidden}
+  .place-img::after{content:"";position:absolute;inset:0;background:linear-gradient(180deg,transparent 40%, rgba(11,11,12,.45) 100%);z-index:1}
+  .place-img .tag{position:absolute;top:10px;left:10px;background:var(--white);color:var(--ink);font-size:10px;font-weight:600;padding:4px 8px;border-radius:99px;letter-spacing:.04em;z-index:2}
+  .place-img .dist{position:absolute;top:10px;right:10px;background:rgba(11,11,12,.7);color:var(--white);font-size:10px;font-weight:500;padding:4px 8px;border-radius:99px;backdrop-filter:blur(4px);z-index:2}
+  .place-body{padding:14px}
+  .place-body h4{font-family:'Fraunces',serif;font-weight:600;font-size:17px;margin-bottom:4px;letter-spacing:-.01em}
+  .place-body .meta{font-size:11px;color:var(--grey-1);margin-bottom:8px;display:flex;align-items:center;gap:6px}
+  .place-body .meta .dot{width:3px;height:3px;background:var(--grey-2);border-radius:50%}
+  .place-body p{font-size:12.5px;color:var(--grey-1);line-height:1.5;margin-bottom:12px;display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden}
+  .place-actions{display:flex;gap:6px}
+  .place-actions a{flex:1;text-align:center;font-size:11px;font-weight:600;padding:8px;border-radius:8px;border:1px solid var(--grey-3);color:var(--ink);letter-spacing:.03em;text-transform:uppercase}
+  .place-actions a.primary{background:var(--ink);color:var(--white);border-color:var(--ink)}
+
+  .img-magione{background-image:url('https://images.unsplash.com/photo-1583265627959-fb7042f5133b?w=600&q=80&auto=format&fit=crop')}
+  .img-cattedrale{background-image:url('https://images.unsplash.com/photo-1602328054392-2ed40e44b3fe?w=600&q=80&auto=format&fit=crop')}
+  .img-quattrocanti{background-image:url('https://images.unsplash.com/photo-1633484787085-c70c1d7d9be8?w=600&q=80&auto=format&fit=crop')}
+  .img-mondello{background-image:url('https://images.unsplash.com/photo-1559339352-11d035aa65de?w=600&q=80&auto=format&fit=crop')}
+  .img-resto-1{background-image:url('https://images.unsplash.com/photo-1572441713132-c542fc4fe282?w=600&q=80&auto=format&fit=crop')}
+  .img-resto-2{background-image:url('https://images.unsplash.com/photo-1551183053-bf91a1d81141?w=600&q=80&auto=format&fit=crop')}
+  .img-resto-3{background-image:url('https://images.unsplash.com/photo-1414235077428-338989a2e8c0?w=600&q=80&auto=format&fit=crop')}
+  .img-streetfood{background-image:url('https://images.unsplash.com/photo-1568910748155-01ca989dbdd6?w=600&q=80&auto=format&fit=crop')}
+  .img-market{background-image:url('https://images.unsplash.com/photo-1542838132-92c53300491e?w=600&q=80&auto=format&fit=crop')}
+  .img-pharmacy{background-image:url('https://images.unsplash.com/photo-1631549916768-4119b2e5f926?w=600&q=80&auto=format&fit=crop')}
+  .img-parking{background-image:url('https://images.unsplash.com/photo-1506521781263-d8422e82f27a?w=600&q=80&auto=format&fit=crop')}
+
+  .rules{margin:0 20px;background:var(--white);border:1px solid var(--grey-3);border-radius:var(--radius);overflow:hidden}
+  .rule{display:flex;align-items:center;gap:14px;padding:16px 18px;border-bottom:1px solid var(--grey-3)}
+  .rule:last-child{border-bottom:0}
+  .rule-ico{width:36px;height:36px;flex-shrink:0;border-radius:10px;background:var(--coral-soft);display:grid;place-items:center;color:var(--coral-deep)}
+  .rule-ico svg{width:18px;height:18px}
+  .rule-text{flex:1}
+  .rule-text strong{font-size:14px;font-weight:600;display:block;margin-bottom:2px}
+  .rule-text span.rt{font-size:12.5px;color:var(--grey-1)}
+
+  .transport{margin:0 20px;display:grid;gap:10px}
+  .tr-card{padding:16px;background:var(--white);border:1px solid var(--grey-3);border-radius:14px;display:flex;align-items:center;gap:14px}
+  .tr-ico{width:42px;height:42px;border-radius:50%;background:var(--ink);color:var(--coral);display:grid;place-items:center;flex-shrink:0}
+  .tr-ico svg{width:20px;height:20px}
+  .tr-body{flex:1}
+  .tr-body strong{font-size:14px;display:block;margin-bottom:2px}
+  .tr-body span.trsub{font-size:12px;color:var(--grey-1)}
+  .tr-time{font-family:'Fraunces',serif;font-weight:600;font-size:18px;color:var(--coral-deep)}
+
+  .recycling{margin:0 20px;background:var(--white);border:1px solid var(--grey-3);border-radius:var(--radius);padding:18px}
+  .recycling-grid{display:grid;grid-template-columns:1fr 1fr;gap:10px}
+  .rec-item{display:flex;align-items:center;gap:10px;padding:10px;background:var(--paper);border-radius:10px}
+  .rec-color{width:24px;height:24px;border-radius:6px;flex-shrink:0}
+  .rec-yellow{background:#FBBF24}
+  .rec-blue{background:#3B82F6}
+  .rec-green{background:#10B981}
+  .rec-brown{background:#92400E}
+  .rec-item-text{font-size:11px;line-height:1.3}
+  .rec-item-text strong{display:block;font-size:12px;font-weight:600}
+  .rec-item-text span.rsub{color:var(--grey-1)}
+  .rec-schedule{margin-top:14px;padding-top:14px;border-top:1px solid var(--grey-3);font-size:12px;color:var(--grey-1)}
+  .rec-schedule strong{color:var(--ink);font-size:13px;display:block;margin-bottom:6px}
+
+  .weather{margin:0 20px;padding:20px;background:linear-gradient(135deg,#FEF3C7 0%, #FED7AA 100%);border-radius:var(--radius);position:relative;overflow:hidden}
+  .weather::after{content:"☀";position:absolute;top:-20px;right:-10px;font-size:120px;opacity:.15;line-height:1}
+  .weather .w-label{font-size:10px;letter-spacing:.28em;color:var(--coral-deep);text-transform:uppercase;font-weight:600;margin-bottom:8px}
+  .weather h3{font-family:'Fraunces',serif;font-weight:600;font-size:20px;margin-bottom:10px;letter-spacing:-.01em}
+  .weather p{font-size:13px;color:var(--ink-2);line-height:1.5}
+
+  .emergency{margin:30px 20px;padding:24px;background:var(--ink);color:var(--white);border-radius:var(--radius);position:relative;overflow:hidden}
+  .emergency h3{font-family:'Fraunces',serif;font-size:20px;font-weight:600;margin-bottom:6px}
+  .emergency p{font-size:13px;color:var(--grey-2);margin-bottom:16px}
+  .em-grid{display:grid;grid-template-columns:1fr 1fr;gap:8px}
+  .em-btn{display:flex;flex-direction:column;align-items:flex-start;padding:12px 14px;background:rgba(255,255,255,.06);border:1px solid rgba(255,255,255,.1);border-radius:10px;transition:background .15s}
+  .em-btn:active{background:rgba(249,115,22,.2)}
+  .em-btn .em-label{font-size:10px;color:var(--grey-2);letter-spacing:.1em;text-transform:uppercase;margin-bottom:2px}
+  .em-btn .em-num{font-family:'Fraunces',serif;font-size:18px;font-weight:600;color:var(--coral)}
+
+  .review{margin:0 20px;padding:24px 22px;background:var(--coral-soft);border:1px solid rgba(249,115,22,.2);border-radius:var(--radius);text-align:center}
+  .review .stars-big{font-size:24px;color:var(--coral);margin-bottom:10px;letter-spacing:4px}
+  .review h3{font-family:'Fraunces',serif;font-weight:600;font-size:22px;margin-bottom:8px;letter-spacing:-.01em}
+  .review p{font-size:13.5px;color:var(--grey-1);margin-bottom:16px}
+  .review-btns{display:flex;gap:8px;justify-content:center;flex-wrap:wrap}
+  .review-btns a{padding:10px 16px;background:var(--ink);color:var(--white);border-radius:99px;font-size:12px;font-weight:600;letter-spacing:.05em;text-transform:uppercase}
+
+  .faq{margin:0 20px}
+  .faq-item{background:var(--white);border:1px solid var(--grey-3);border-radius:14px;margin-bottom:8px;overflow:hidden}
+  .faq-q{padding:16px 18px;display:flex;justify-content:space-between;align-items:center;cursor:pointer;font-size:14px;font-weight:600;gap:10px}
+  .faq-q .toggle{flex-shrink:0;width:22px;height:22px;border-radius:50%;background:var(--coral-soft);color:var(--coral-deep);display:grid;place-items:center;font-size:14px;font-weight:300;transition:transform .2s}
+  .faq-item.open .faq-q .toggle{transform:rotate(45deg)}
+  .faq-a{max-height:0;overflow:hidden;transition:max-height .25s ease;font-size:13px;color:var(--grey-1);padding:0 18px}
+  .faq-item.open .faq-a{max-height:300px;padding:0 18px 16px}
+
+  .footer{padding:40px 20px 30px;text-align:center;color:var(--grey-2);font-size:11px;letter-spacing:.05em;line-height:1.7}
+
+  .whatsapp-cta{position:fixed;bottom:20px;left:50%;transform:translateX(-50%);z-index:60;display:flex;align-items:center;gap:10px;background:#25D366;color:var(--white);padding:14px 22px;border-radius:99px;font-size:14px;font-weight:600;box-shadow:0 8px 24px rgba(37,211,102,.4);max-width:90%}
+  .whatsapp-cta svg{width:20px;height:20px}
+
+  @keyframes fadeUp{from{opacity:0;transform:translateY(12px)}to{opacity:1;transform:translateY(0)}}
+  .hero, .quick, .section, .wifi, .steps, .scroll-row, .rules, .transport, .emergency, .weather, .recycling, .review{animation:fadeUp .5s ease both}
+
+  @media (max-width:380px){
+    .hero h1{font-size:32px}
+    .place{flex:0 0 220px}
+  }
+
+  [data-lang]{display:none}
+  [data-lang].show{display:inline}
+</style>
+</head>
+<body>
+
+<!-- TOP BAR -->
+<header class="topbar">
+  <div class="property-name">Kala Flat</div>
+  <div class="lang-switcher">
+    <button class="lang-btn active" data-set-lang="it">IT</button>
+    <button class="lang-btn" data-set-lang="en">EN</button>
+    <button class="lang-btn" data-set-lang="es">ES</button>
+  </div>
+</header>
+
+<!-- HERO IMAGE -->
+<div class="hero-img">
+  <span class="hero-img-label">Palermo · Kalsa · Sicilia</span>
+</div>
+
+<!-- HERO -->
+<section class="hero">
+  <div class="eyebrow">
+    <span data-lang="it" class="show">Benvenuti · Palermo</span>
+    <span data-lang="en">Welcome · Palermo</span>
+    <span data-lang="es">Bienvenidos · Palermo</span>
+  </div>
+  <h1>
+    <span data-lang="it" class="show">La tua casa,<br>nel cuore della <b>Kalsa</b></span>
+    <span data-lang="en">Your home,<br>in the heart of <b>Kalsa</b></span>
+    <span data-lang="es">Tu casa,<br>en el corazón de la <b>Kalsa</b></span>
+  </h1>
+  <p>
+    <span data-lang="it" class="show">2 camere, 2 bagni, balcone affacciato sul cortile. Tutto quello che ti serve per scoprire Palermo, a un tap.</span>
+    <span data-lang="en">2 bedrooms, 2 bathrooms, balcony facing the courtyard. Everything you need to explore Palermo, one tap away.</span>
+    <span data-lang="es">2 habitaciones, 2 baños, balcón al patio. Todo lo que necesitas para descubrir Palermo, a un toque.</span>
+  </p>
+  <div class="host-card">
+    <div class="host-avatar">K</div>
+    <div class="host-info">
+      <div class="label">
+        <span data-lang="it" class="show">Il tuo host</span>
+        <span data-lang="en">Your host</span>
+        <span data-lang="es">Tu anfitrión</span>
+      </div>
+      <div class="name">Holiday World</div>
+    </div>
+    <a href="https://wa.me/3900000000000" class="host-cta">
+      <span data-lang="it" class="show">Scrivici →</span>
+      <span data-lang="en">Message →</span>
+      <span data-lang="es">Escríbenos →</span>
+    </a>
+  </div>
+</section>
+
+<!-- HOUSE GALLERY -->
+<div class="gallery-section">
+  <div class="section-head">
+    <h2>
+      <span data-lang="it" class="show">La casa</span>
+      <span data-lang="en">The home</span>
+      <span data-lang="es">La casa</span>
+    </h2>
+    <span class="num">— 00</span>
+  </div>
+  <div class="gallery">
+    <div class="gallery-item main g1"></div>
+    <div class="gallery-item g2"></div>
+    <div class="gallery-item g3">
+      <span class="gallery-count">
+        <span data-lang="it" class="show">+ 38 foto</span>
+        <span data-lang="en">+ 38 photos</span>
+        <span data-lang="es">+ 38 fotos</span>
+      </span>
+    </div>
+  </div>
+</div>
+
+<!-- QUICK ACTIONS -->
+<nav class="quick">
+  <a href="#wifi">
+    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M5 13a10 10 0 0 1 14 0"/><path d="M8.5 16.5a5 5 0 0 1 7 0"/><path d="M2 8.82a15 15 0 0 1 20 0"/><line x1="12" y1="20" x2="12.01" y2="20"/></svg>
+    <span class="qlabel">Wi-Fi</span>
+  </a>
+  <a href="#checkin">
+    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M3 21V7l9-4 9 4v14"/><path d="M9 21v-6h6v6"/><circle cx="12" cy="11" r="1.5"/></svg>
+    <span class="qlabel">
+      <span data-lang="it" class="show">Check-in</span>
+      <span data-lang="en">Check-in</span>
+      <span data-lang="es">Entrada</span>
+    </span>
+  </a>
+  <a href="#eat">
+    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M6 2v6a3 3 0 0 0 6 0V2"/><line x1="9" y1="8" x2="9" y2="22"/><path d="M18 2c-1.5 0-3 1-3 4v5c0 1 .5 2 2 2h1V2z"/><line x1="17" y1="13" x2="17" y2="22"/></svg>
+    <span class="qlabel">
+      <span data-lang="it" class="show">Mangiare</span>
+      <span data-lang="en">Eat</span>
+      <span data-lang="es">Comer</span>
+    </span>
+  </a>
+  <a href="#see">
+    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="3"/><path d="M2 12s4-7 10-7 10 7 10 7-4 7-10 7-10-7-10-7z"/></svg>
+    <span class="qlabel">
+      <span data-lang="it" class="show">Da vedere</span>
+      <span data-lang="en">See</span>
+      <span data-lang="es">Ver</span>
+    </span>
+  </a>
+</nav>
+
+<!-- WIFI -->
+<div class="section" id="wifi">
+  <div class="section-head">
+    <h2>Wi-Fi</h2>
+    <span class="num">— 01</span>
+  </div>
+</div>
+<div class="wifi">
+  <div class="label">
+    <span data-lang="it" class="show">Connessione veloce</span>
+    <span data-lang="en">Fast connection</span>
+    <span data-lang="es">Conexión rápida</span>
+  </div>
+  <h3>
+    <span data-lang="it" class="show">Rete</span>
+    <span data-lang="en">Network</span>
+    <span data-lang="es">Red</span>
+  </h3>
+  <div class="ssid">KalaFlat_WiFi</div>
+  <div class="pass">
+    <div>
+      <h3 style="margin-bottom:2px">Password</h3>
+      <code id="wifipass">Palermo2024!</code>
+    </div>
+    <button class="copy-btn" onclick="copyPass()">
+      <span data-lang="it" class="show">Copia</span>
+      <span data-lang="en">Copy</span>
+      <span data-lang="es">Copiar</span>
+    </button>
+  </div>
+</div>
+
+<!-- CHECK-IN -->
+<div class="section" id="checkin">
+  <div class="section-head">
+    <h2>
+      <span data-lang="it" class="show">Self check-in</span>
+      <span data-lang="en">Self check-in</span>
+      <span data-lang="es">Auto check-in</span>
+    </h2>
+    <span class="num">— 02</span>
+  </div>
+</div>
+<div class="steps">
+  <div class="step">
+    <div class="step-num">1</div>
+    <div class="step-body">
+      <h4>
+        <span data-lang="it" class="show">Arrivo all'edificio</span>
+        <span data-lang="en">Arriving at the building</span>
+        <span data-lang="es">Llegada al edificio</span>
+      </h4>
+      <p>
+        <span data-lang="it" class="show">Quartiere Kalsa, vicino Piazza Magione. Edificio di 8 piani, portone grigio. Trovi la keybox sulla destra.</span>
+        <span data-lang="en">Kalsa district, near Piazza Magione. 8-floor building, grey door. The keybox is on the right.</span>
+        <span data-lang="es">Barrio Kalsa, cerca de Piazza Magione. Edificio de 8 plantas, puerta gris. La caja está a la derecha.</span>
+      </p>
+    </div>
+  </div>
+  <div class="step">
+    <div class="step-num">2</div>
+    <div class="step-body">
+      <h4>
+        <span data-lang="it" class="show">Apri la keybox</span>
+        <span data-lang="en">Open the keybox</span>
+        <span data-lang="es">Abre la caja</span>
+      </h4>
+      <p>
+        <span data-lang="it" class="show">Inserisci il codice numerico, ruota la levetta verso destra. All'interno trovi 2 chiavi.</span>
+        <span data-lang="en">Enter the numeric code, turn the lever to the right. Inside you'll find 2 keys.</span>
+        <span data-lang="es">Introduce el código, gira la palanca a la derecha. Dentro encontrarás 2 llaves.</span>
+      </p>
+      <div class="code-box">1 9 8 2</div>
+    </div>
+  </div>
+  <div class="step">
+    <div class="step-num">3</div>
+    <div class="step-body">
+      <h4>
+        <span data-lang="it" class="show">Sali al primo piano</span>
+        <span data-lang="en">Go to the first floor</span>
+        <span data-lang="es">Sube al primer piso</span>
+      </h4>
+      <p>
+        <span data-lang="it" class="show">Ascensore o scale. L'appartamento è la porta sulla sinistra. Chiave grande per il portone, piccola per la porta di casa.</span>
+        <span data-lang="en">Elevator or stairs. The apartment is the door on the left. Big key for the entrance, small key for the apartment door.</span>
+        <span data-lang="es">Ascensor o escaleras. El apartamento es la puerta a la izquierda. Llave grande para el portal, pequeña para la puerta.</span>
+      </p>
+    </div>
+  </div>
+  <div class="step">
+    <div class="step-num">4</div>
+    <div class="step-body">
+      <h4>
+        <span data-lang="it" class="show">Benvenuto a casa</span>
+        <span data-lang="en">Welcome home</span>
+        <span data-lang="es">Bienvenido a casa</span>
+      </h4>
+      <p>
+        <span data-lang="it" class="show">Sul tavolo della cucina trovi una piccola sorpresa siciliana 🍋 e tutte le istruzioni stampate.</span>
+        <span data-lang="en">On the kitchen table you'll find a small Sicilian surprise 🍋 and all printed instructions.</span>
+        <span data-lang="es">En la mesa de la cocina hay una pequeña sorpresa siciliana 🍋 y todas las instrucciones impresas.</span>
+      </p>
+    </div>
+  </div>
+</div>
+
+<!-- METEO -->
+<div class="section">
+  <div class="section-head">
+    <h2>
+      <span data-lang="it" class="show">Meteo & cosa portare</span>
+      <span data-lang="en">Weather & what to bring</span>
+      <span data-lang="es">Clima & qué llevar</span>
+    </h2>
+    <span class="num">— 03</span>
+  </div>
+</div>
+<div class="weather">
+  <div class="w-label">
+    <span data-lang="it" class="show">Stagione in corso</span>
+    <span data-lang="en">Current season</span>
+    <span data-lang="es">Temporada actual</span>
+  </div>
+  <h3>
+    <span data-lang="it" class="show">Primavera mediterranea, sole e brezza</span>
+    <span data-lang="en">Mediterranean spring, sun and breeze</span>
+    <span data-lang="es">Primavera mediterránea, sol y brisa</span>
+  </h3>
+  <p>
+    <span data-lang="it" class="show">Temperature 16-25°C, clima ideale. Porta scarpe comode (centro storico con pavé sconnesso), un cappellino e crema solare. La sera può rinfrescare vicino al mare: una felpa leggera è perfetta.</span>
+    <span data-lang="en">Temperatures 16-25°C, ideal climate. Bring comfortable shoes (uneven cobblestones in old town), a hat and sunscreen. Evenings near the sea can cool down: a light sweatshirt is perfect.</span>
+    <span data-lang="es">Temperaturas 16-25°C, clima ideal. Lleva zapatos cómodos (adoquines irregulares), gorra y protector solar. La noche cerca del mar puede refrescar: una sudadera ligera es perfecta.</span>
+  </p>
+</div>
+
+<!-- DOVE MANGIARE -->
+<div class="section" id="eat">
+  <div class="section-head">
+    <h2>
+      <span data-lang="it" class="show">Dove mangiare</span>
+      <span data-lang="en">Where to eat</span>
+      <span data-lang="es">Dónde comer</span>
+    </h2>
+    <span class="num">— 04</span>
+  </div>
+  <p class="section-desc">
+    <span data-lang="it" class="show">La Kalsa è il cuore gastronomico di Palermo. Street food, trattorie, ristoranti — tutto a pochi passi.</span>
+    <span data-lang="en">Kalsa is Palermo's foodie heart. Street food, trattorias, restaurants — all within a short walk.</span>
+    <span data-lang="es">La Kalsa es el corazón gastronómico de Palermo. Street food, trattorias, restaurantes — todo a pocos pasos.</span>
+  </p>
+</div>
+<div class="scroll-row">
+
+  <article class="place">
+    <div class="place-img img-streetfood">
+      <span class="tag">★ Street food</span>
+      <span class="dist">5 min</span>
+    </div>
+    <div class="place-body">
+      <h4>Antica Focacceria S. Francesco</h4>
+      <div class="meta">
+        <span>
+          <span data-lang="it" class="show">Cucina di strada</span>
+          <span data-lang="en">Street food</span>
+          <span data-lang="es">Comida callejera</span>
+        </span>
+        <span class="dot"></span><span>€</span>
+      </div>
+      <p>
+        <span data-lang="it" class="show">Tappa obbligata dal 1834. Pane con la milza, arancine e panelle. Atmosfera storica, prezzi onesti.</span>
+        <span data-lang="en">A must since 1834. Spleen sandwich, arancine and panelle. Historic atmosphere, fair prices.</span>
+        <span data-lang="es">Parada obligada desde 1834. Pan con bazo, arancine y panelle. Ambiente histórico, precios justos.</span>
+      </p>
+      <div class="place-actions">
+        <a href="https://maps.google.com/?q=Antica+Focacceria+San+Francesco+Palermo">
+          <span data-lang="it" class="show">Mappa</span>
+          <span data-lang="en">Map</span>
+          <span data-lang="es">Mapa</span>
+        </a>
+        <a class="primary" href="tel:+39091320264">
+          <span data-lang="it" class="show">Chiama</span>
+          <span data-lang="en">Call</span>
+          <span data-lang="es">Llamar</span>
+        </a>
+      </div>
+    </div>
+  </article>
+
+  <article class="place">
+    <div class="place-img img-resto-1">
+      <span class="tag">
+        <span data-lang="it" class="show">Pesce</span>
+        <span data-lang="en">Fish</span>
+        <span data-lang="es">Pescado</span>
+      </span>
+      <span class="dist">7 min</span>
+    </div>
+    <div class="place-body">
+      <h4>Bisso Bistrot</h4>
+      <div class="meta">
+        <span>
+          <span data-lang="it" class="show">Cucina siciliana</span>
+          <span data-lang="en">Sicilian cuisine</span>
+          <span data-lang="es">Cocina siciliana</span>
+        </span>
+        <span class="dot"></span><span>€€</span>
+      </div>
+      <p>
+        <span data-lang="it" class="show">Ai Quattro Canti, dentro un'ex libreria. Pasta con le sarde, caponata, sgombro. Pochi tavoli, vale la fila.</span>
+        <span data-lang="en">At the Quattro Canti, inside a former bookshop. Pasta with sardines, caponata, mackerel. Few tables, worth the wait.</span>
+        <span data-lang="es">En los Quattro Canti, dentro de una antigua librería. Pasta con sardinas, caponata, caballa. Pocas mesas, vale la pena.</span>
+      </p>
+      <div class="place-actions">
+        <a href="https://maps.google.com/?q=Bisso+Bistrot+Palermo">
+          <span data-lang="it" class="show">Mappa</span>
+          <span data-lang="en">Map</span>
+          <span data-lang="es">Mapa</span>
+        </a>
+        <a class="primary" href="tel:+393281314595">
+          <span data-lang="it" class="show">Chiama</span>
+          <span data-lang="en">Call</span>
+          <span data-lang="es">Llamar</span>
+        </a>
+      </div>
+    </div>
+  </article>
+
+  <article class="place">
+    <div class="place-img img-resto-2">
+      <span class="tag">
+        <span data-lang="it" class="show">Cena</span>
+        <span data-lang="en">Dinner</span>
+        <span data-lang="es">Cena</span>
+      </span>
+      <span class="dist">3 min</span>
+    </div>
+    <div class="place-body">
+      <h4>Trattoria Ai Cascinari</h4>
+      <div class="meta">
+        <span>
+          <span data-lang="it" class="show">Tradizione</span>
+          <span data-lang="en">Tradition</span>
+          <span data-lang="es">Tradición</span>
+        </span>
+        <span class="dot"></span><span>€€</span>
+      </div>
+      <p>
+        <span data-lang="it" class="show">Trattoria autentica, sempre piena di locali. Pasta alla Norma, involtini di pesce spada, cannoli per finire.</span>
+        <span data-lang="en">Authentic trattoria, always packed with locals. Pasta alla Norma, swordfish rolls, cannoli to finish.</span>
+        <span data-lang="es">Trattoria auténtica, siempre llena de locales. Pasta alla Norma, rollos de pez espada, cannoli para terminar.</span>
+      </p>
+      <div class="place-actions">
+        <a href="https://maps.google.com/?q=Trattoria+Ai+Cascinari+Palermo">
+          <span data-lang="it" class="show">Mappa</span>
+          <span data-lang="en">Map</span>
+          <span data-lang="es">Mapa</span>
+        </a>
+        <a class="primary" href="tel:+39091651997">
+          <span data-lang="it" class="show">Chiama</span>
+          <span data-lang="en">Call</span>
+          <span data-lang="es">Llamar</span>
+        </a>
+      </div>
+    </div>
+  </article>
+
+  <article class="place">
+    <div class="place-img img-resto-3">
+      <span class="tag">
+        <span data-lang="it" class="show">Pasticceria</span>
+        <span data-lang="en">Pastry</span>
+        <span data-lang="es">Pastelería</span>
+      </span>
+      <span class="dist">4 min</span>
+    </div>
+    <div class="place-body">
+      <h4>Cappello Pasticceria</h4>
+      <div class="meta">
+        <span>
+          <span data-lang="it" class="show">Dolci tipici</span>
+          <span data-lang="en">Typical sweets</span>
+          <span data-lang="es">Dulces típicos</span>
+        </span>
+        <span class="dot"></span><span>€</span>
+      </div>
+      <p>
+        <span data-lang="it" class="show">Cannoli ricotta, cassata siciliana, setteveli (loro invenzione). Colazione tipica con granita e brioche.</span>
+        <span data-lang="en">Ricotta cannoli, Sicilian cassata, setteveli (their invention). Typical breakfast with granita and brioche.</span>
+        <span data-lang="es">Cannoli de ricotta, cassata siciliana, setteveli (su invento). Desayuno típico con granita y brioche.</span>
+      </p>
+      <div class="place-actions">
+        <a href="https://maps.google.com/?q=Cappello+Pasticceria+Palermo">
+          <span data-lang="it" class="show">Mappa</span>
+          <span data-lang="en">Map</span>
+          <span data-lang="es">Mapa</span>
+        </a>
+        <a class="primary" href="tel:+39091489601">
+          <span data-lang="it" class="show">Chiama</span>
+          <span data-lang="en">Call</span>
+          <span data-lang="es">Llamar</span>
+        </a>
+      </div>
+    </div>
+  </article>
+
+</div>
+
+<!-- DA VEDERE -->
+<div class="section" id="see">
+  <div class="section-head">
+    <h2>
+      <span data-lang="it" class="show">Da non perdere</span>
+      <span data-lang="en">Must see</span>
+      <span data-lang="es">Imperdibles</span>
+    </h2>
+    <span class="num">— 05</span>
+  </div>
+  <p class="section-desc">
+    <span data-lang="it" class="show">Palermo è un mosaico arabo-normanno UNESCO. Tutto raggiungibile a piedi dalla casa.</span>
+    <span data-lang="en">Palermo is a UNESCO Arab-Norman mosaic. Everything within walking distance from home.</span>
+    <span data-lang="es">Palermo es un mosaico árabe-normando UNESCO. Todo accesible a pie desde casa.</span>
+  </p>
+</div>
+<div class="scroll-row">
+
+  <article class="place">
+    <div class="place-img img-magione">
+      <span class="tag">
+        <span data-lang="it" class="show">★ Vicinissimo</span>
+        <span data-lang="en">★ Very close</span>
+        <span data-lang="es">★ Cerquísima</span>
+      </span>
+      <span class="dist">2 min</span>
+    </div>
+    <div class="place-body">
+      <h4>Basilica La Magione</h4>
+      <div class="meta">
+        <span>
+          <span data-lang="it" class="show">Chiesa normanna</span>
+          <span data-lang="en">Norman church</span>
+          <span data-lang="es">Iglesia normanda</span>
+        </span>
+        <span class="dot"></span>
+        <span>
+          <span data-lang="it" class="show">Gratis</span>
+          <span data-lang="en">Free</span>
+          <span data-lang="es">Gratis</span>
+        </span>
+      </div>
+      <p>
+        <span data-lang="it" class="show">Una delle più antiche chiese di Palermo, costruita dai Cavalieri Teutonici nel 1191. Chiostro silenzioso.</span>
+        <span data-lang="en">One of Palermo's oldest churches, built by the Teutonic Knights in 1191. Silent cloister.</span>
+        <span data-lang="es">Una de las iglesias más antiguas de Palermo, construida por los Caballeros Teutónicos en 1191. Claustro silencioso.</span>
+      </p>
+      <div class="place-actions">
+        <a href="https://maps.google.com/?q=Basilica+La+Magione+Palermo">
+          <span data-lang="it" class="show">Mappa</span>
+          <span data-lang="en">Map</span>
+          <span data-lang="es">Mapa</span>
+        </a>
+        <a class="primary" href="#">Info</a>
+      </div>
+    </div>
+  </article>
+
+  <article class="place">
+    <div class="place-img img-quattrocanti">
+      <span class="tag">UNESCO</span>
+      <span class="dist">10 min</span>
+    </div>
+    <div class="place-body">
+      <h4>Quattro Canti & Fontana Pretoria</h4>
+      <div class="meta">
+        <span>
+          <span data-lang="it" class="show">Barocco</span>
+          <span data-lang="en">Baroque</span>
+          <span data-lang="es">Barroco</span>
+        </span>
+        <span class="dot"></span>
+        <span>
+          <span data-lang="it" class="show">Gratis</span>
+          <span data-lang="en">Free</span>
+          <span data-lang="es">Gratis</span>
+        </span>
+      </div>
+      <p>
+        <span data-lang="it" class="show">L'incrocio barocco al centro di Palermo, e la "Fontana della Vergogna" con le sue 48 statue di nudo.</span>
+        <span data-lang="en">The baroque crossroads at Palermo's heart, and the "Fountain of Shame" with its 48 nude statues.</span>
+        <span data-lang="es">El cruce barroco en el corazón de Palermo, y la "Fuente de la Vergüenza" con sus 48 estatuas desnudas.</span>
+      </p>
+      <div class="place-actions">
+        <a href="https://maps.google.com/?q=Quattro+Canti+Palermo">
+          <span data-lang="it" class="show">Mappa</span>
+          <span data-lang="en">Map</span>
+          <span data-lang="es">Mapa</span>
+        </a>
+        <a class="primary" href="#">Info</a>
+      </div>
+    </div>
+  </article>
+
+  <article class="place">
+    <div class="place-img img-cattedrale">
+      <span class="tag">UNESCO</span>
+      <span class="dist">17 min</span>
+    </div>
+    <div class="place-body">
+      <h4>Cattedrale & Palazzo dei Normanni</h4>
+      <div class="meta">
+        <span>
+          <span data-lang="it" class="show">Arabo-normanno</span>
+          <span data-lang="en">Arab-Norman</span>
+          <span data-lang="es">Árabe-normando</span>
+        </span>
+        <span class="dot"></span><span>€7-€19</span>
+      </div>
+      <p>
+        <span data-lang="it" class="show">La cattedrale a strati millenari. Sali sul tetto al tramonto. Poi visita la Cappella Palatina, capolavoro mondiale.</span>
+        <span data-lang="en">A cathedral of millennia-old layers. Climb to the roof at sunset. Then visit the Palatine Chapel, a world masterpiece.</span>
+        <span data-lang="es">Catedral de capas milenarias. Sube al techo al atardecer. Luego visita la Capilla Palatina, obra maestra mundial.</span>
+      </p>
+      <div class="place-actions">
+        <a href="https://maps.google.com/?q=Cattedrale+di+Palermo">
+          <span data-lang="it" class="show">Mappa</span>
+          <span data-lang="en">Map</span>
+          <span data-lang="es">Mapa</span>
+        </a>
+        <a class="primary" href="#">
+          <span data-lang="it" class="show">Biglietti</span>
+          <span data-lang="en">Tickets</span>
+          <span data-lang="es">Entradas</span>
+        </a>
+      </div>
+    </div>
+  </article>
+
+  <article class="place">
+    <div class="place-img img-mondello">
+      <span class="tag">
+        <span data-lang="it" class="show">Spiaggia</span>
+        <span data-lang="en">Beach</span>
+        <span data-lang="es">Playa</span>
+      </span>
+      <span class="dist">15 min auto</span>
+    </div>
+    <div class="place-body">
+      <h4>Mondello</h4>
+      <div class="meta">
+        <span>
+          <span data-lang="it" class="show">Mare turchese</span>
+          <span data-lang="en">Turquoise sea</span>
+          <span data-lang="es">Mar turquesa</span>
+        </span>
+        <span class="dot"></span>
+        <span>
+          <span data-lang="it" class="show">Gratis</span>
+          <span data-lang="en">Free</span>
+          <span data-lang="es">Gratis</span>
+        </span>
+      </div>
+      <p>
+        <span data-lang="it" class="show">La spiaggia dei palermitani. Sabbia bianca, acque trasparenti. Autobus 806 da Piazza Sturzo.</span>
+        <span data-lang="en">Palermo's beach. White sand, transparent waters. Bus 806 from Piazza Sturzo.</span>
+        <span data-lang="es">La playa de los palermitanos. Arena blanca, aguas transparentes. Autobús 806 desde Piazza Sturzo.</span>
+      </p>
+      <div class="place-actions">
+        <a href="https://maps.google.com/?q=Mondello+Palermo">
+          <span data-lang="it" class="show">Mappa</span>
+          <span data-lang="en">Map</span>
+          <span data-lang="es">Mapa</span>
+        </a>
+        <a class="primary" href="#">Info</a>
+      </div>
+    </div>
+  </article>
+
+</div>
+
+<!-- SERVIZI UTILI -->
+<div class="section">
+  <div class="section-head">
+    <h2>
+      <span data-lang="it" class="show">Servizi utili</span>
+      <span data-lang="en">Useful services</span>
+      <span data-lang="es">Servicios útiles</span>
+    </h2>
+    <span class="num">— 06</span>
+  </div>
+  <p class="section-desc">
+    <span data-lang="it" class="show">Tutto a portata di mano. Drogheria a 30 metri, ristoranti a 50 metri.</span>
+    <span data-lang="en">Everything within reach. Grocery 30m away, restaurants 50m away.</span>
+    <span data-lang="es">Todo al alcance. Tienda a 30m, restaurantes a 50m.</span>
+  </p>
+</div>
+<div class="scroll-row">
+
+  <article class="place">
+    <div class="place-img img-market">
+      <span class="tag">
+        <span data-lang="it" class="show">Alimentari</span>
+        <span data-lang="en">Grocery</span>
+        <span data-lang="es">Tienda</span>
+      </span>
+      <span class="dist">30 m</span>
+    </div>
+    <div class="place-body">
+      <h4>Alimentari sotto casa</h4>
+      <div class="meta">
+        <span>7:00 — 21:00</span>
+        <span class="dot"></span>
+        <span>
+          <span data-lang="it" class="show">Lun-Sab</span>
+          <span data-lang="en">Mon-Sat</span>
+          <span data-lang="es">Lun-Sáb</span>
+        </span>
+      </div>
+      <p>
+        <span data-lang="it" class="show">Negozio di quartiere, frutta fresca, salumi siciliani. Per spesa più grande Conad in Via Roma (10 min).</span>
+        <span data-lang="en">Neighborhood shop, fresh fruit, Sicilian cold cuts. For bigger shopping try Conad on Via Roma (10 min).</span>
+        <span data-lang="es">Tienda de barrio, fruta fresca, embutidos sicilianos. Para compra grande, Conad en Via Roma (10 min).</span>
+      </p>
+      <div class="place-actions">
+        <a href="https://maps.google.com/?q=alimentari+Kalsa+Palermo">
+          <span data-lang="it" class="show">Indicazioni</span>
+          <span data-lang="en">Directions</span>
+          <span data-lang="es">Indicaciones</span>
+        </a>
+      </div>
+    </div>
+  </article>
+
+  <article class="place">
+    <div class="place-img img-market">
+      <span class="tag">
+        <span data-lang="it" class="show">Mercato storico</span>
+        <span data-lang="en">Historic market</span>
+        <span data-lang="es">Mercado histórico</span>
+      </span>
+      <span class="dist">8 min</span>
+    </div>
+    <div class="place-body">
+      <h4>Mercato di Ballarò</h4>
+      <div class="meta">
+        <span>7:00 — 14:00</span>
+        <span class="dot"></span>
+        <span>
+          <span data-lang="it" class="show">Esperienza unica</span>
+          <span data-lang="en">Unique experience</span>
+          <span data-lang="es">Experiencia única</span>
+        </span>
+      </div>
+      <p>
+        <span data-lang="it" class="show">Il mercato più antico di Palermo. Pesce, frutta, spezie, street food. Vai presto, contratta con il sorriso.</span>
+        <span data-lang="en">Palermo's oldest market. Fish, fruit, spices, street food. Go early, bargain with a smile.</span>
+        <span data-lang="es">El mercado más antiguo de Palermo. Pescado, fruta, especias, street food. Ve temprano, regatea con sonrisa.</span>
+      </p>
+      <div class="place-actions">
+        <a href="https://maps.google.com/?q=Mercato+Ballaro+Palermo">
+          <span data-lang="it" class="show">Indicazioni</span>
+          <span data-lang="en">Directions</span>
+          <span data-lang="es">Indicaciones</span>
+        </a>
+      </div>
+    </div>
+  </article>
+
+  <article class="place">
+    <div class="place-img img-pharmacy">
+      <span class="tag">
+        <span data-lang="it" class="show">Farmacia</span>
+        <span data-lang="en">Pharmacy</span>
+        <span data-lang="es">Farmacia</span>
+      </span>
+      <span class="dist">5 min</span>
+    </div>
+    <div class="place-body">
+      <h4>Farmacia Lo Cascio</h4>
+      <div class="meta">
+        <span>
+          <span data-lang="it" class="show">Turno notturno</span>
+          <span data-lang="en">Night shift</span>
+          <span data-lang="es">Turno nocturno</span>
+        </span>
+      </div>
+      <p>
+        <span data-lang="it" class="show">Via Garibaldi. Servizio notturno con suoneria. Per emergenze 24h: Farmacia Di Naro (Via Roma).</span>
+        <span data-lang="en">Via Garibaldi. Night service via doorbell. 24h emergencies: Farmacia Di Naro (Via Roma).</span>
+        <span data-lang="es">Via Garibaldi. Servicio nocturno con timbre. Emergencias 24h: Farmacia Di Naro (Via Roma).</span>
+      </p>
+      <div class="place-actions">
+        <a href="https://maps.google.com/?q=farmacia+Garibaldi+Palermo">
+          <span data-lang="it" class="show">Indicazioni</span>
+          <span data-lang="en">Directions</span>
+          <span data-lang="es">Indicaciones</span>
+        </a>
+      </div>
+    </div>
+  </article>
+
+  <article class="place">
+    <div class="place-img img-parking">
+      <span class="tag">
+        <span data-lang="it" class="show">Parcheggio</span>
+        <span data-lang="en">Parking</span>
+        <span data-lang="es">Aparcamiento</span>
+      </span>
+      <span class="dist">8 min</span>
+    </div>
+    <div class="place-body">
+      <h4>Parcheggio Foro Italico</h4>
+      <div class="meta">
+        <span>24h</span>
+        <span class="dot"></span>
+        <span>€10-€15/24h</span>
+      </div>
+      <p>
+        <span data-lang="it" class="show">Parcheggio custodito lungomare. In strada zona blu €1,50/h, gratis dom e festivi. Attenzione ZTL!</span>
+        <span data-lang="en">Guarded parking on the seafront. Street blue zone €1.50/h, free Sun & holidays. Beware of ZTL!</span>
+        <span data-lang="es">Aparcamiento vigilado en el paseo marítimo. Zona azul €1,50/h, gratis dom y festivos. ¡Cuidado ZTL!</span>
+      </p>
+      <div class="place-actions">
+        <a href="https://maps.google.com/?q=parcheggio+Foro+Italico+Palermo">
+          <span data-lang="it" class="show">Indicazioni</span>
+          <span data-lang="en">Directions</span>
+          <span data-lang="es">Indicaciones</span>
+        </a>
+      </div>
+    </div>
+  </article>
+
+</div>
+
+<!-- TRANSPORT -->
+<div class="section">
+  <div class="section-head">
+    <h2>
+      <span data-lang="it" class="show">Come muoversi</span>
+      <span data-lang="en">Getting around</span>
+      <span data-lang="es">Cómo moverse</span>
+    </h2>
+    <span class="num">— 07</span>
+  </div>
+</div>
+<div class="transport">
+
+  <div class="tr-card">
+    <div class="tr-ico">
+      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="4" y="3" width="16" height="16" rx="2"/><path d="M4 11h16"/><circle cx="8.5" cy="15.5" r="1.5"/><circle cx="15.5" cy="15.5" r="1.5"/></svg>
+    </div>
+    <div class="tr-body">
+      <strong>
+        <span data-lang="it" class="show">Stazione Palermo Centrale</span>
+        <span data-lang="en">Palermo Central Station</span>
+        <span data-lang="es">Estación Palermo Central</span>
+      </strong>
+      <span class="trsub">
+        <span data-lang="it" class="show">Treni regionali + Trinacria Express per aeroporto</span>
+        <span data-lang="en">Regional trains + Trinacria Express to airport</span>
+        <span data-lang="es">Trenes regionales + Trinacria Express al aeropuerto</span>
+      </span>
+    </div>
+    <div class="tr-time">15'</div>
+  </div>
+
+  <div class="tr-card">
+    <div class="tr-ico">
+      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 2a7 7 0 0 1 7 7c0 4.5-7 13-7 13S5 13.5 5 9a7 7 0 0 1 7-7z"/><circle cx="12" cy="9" r="2.5"/></svg>
+    </div>
+    <div class="tr-body">
+      <strong>
+        <span data-lang="it" class="show">Aeroporto Falcone-Borsellino</span>
+        <span data-lang="en">Falcone-Borsellino Airport</span>
+        <span data-lang="es">Aeropuerto Falcone-Borsellino</span>
+      </strong>
+      <span class="trsub">
+        <span data-lang="it" class="show">Bus Prestia & Comandè ogni 30 min · €6,30</span>
+        <span data-lang="en">Prestia & Comandè bus every 30 min · €6.30</span>
+        <span data-lang="es">Bus Prestia & Comandè cada 30 min · 6,30€</span>
+      </span>
+    </div>
+    <div class="tr-time">50'</div>
+  </div>
+
+  <div class="tr-card">
+    <div class="tr-ico">
+      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="11" width="18" height="6" rx="1"/><circle cx="7" cy="19" r="2"/><circle cx="17" cy="19" r="2"/><path d="M5 11l2-5h10l2 5"/></svg>
+    </div>
+    <div class="tr-body">
+      <strong>Radio Taxi Palermo</strong>
+      <span class="trsub">
+        <span data-lang="it" class="show">091 6878 · attivo 24h · Free Now disponibile</span>
+        <span data-lang="en">091 6878 · 24h service · Free Now available</span>
+        <span data-lang="es">091 6878 · servicio 24h · Free Now disponible</span>
+      </span>
+    </div>
+    <a href="tel:+390916878" class="tr-time" style="text-decoration:none">→</a>
+  </div>
+
+  <div class="tr-card">
+    <div class="tr-ico">
+      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 2v20M2 12h20"/><circle cx="12" cy="12" r="9"/></svg>
+    </div>
+    <div class="tr-body">
+      <strong>
+        <span data-lang="it" class="show">Porto di Palermo</span>
+        <span data-lang="en">Palermo Port</span>
+        <span data-lang="es">Puerto de Palermo</span>
+      </strong>
+      <span class="trsub">
+        <span data-lang="it" class="show">Traghetti per Napoli, Salerno, Cagliari, Tunisi</span>
+        <span data-lang="en">Ferries to Naples, Salerno, Cagliari, Tunis</span>
+        <span data-lang="es">Ferries a Nápoles, Salerno, Cagliari, Túnez</span>
+      </span>
+    </div>
+    <div class="tr-time">10'</div>
+  </div>
+
+</div>
+
+<!-- HOUSE RULES -->
+<div class="section">
+  <div class="section-head">
+    <h2>
+      <span data-lang="it" class="show">Casa & regole</span>
+      <span data-lang="en">House rules</span>
+      <span data-lang="es">Casa & normas</span>
+    </h2>
+    <span class="num">— 08</span>
+  </div>
+</div>
+<div class="rules">
+  <div class="rule">
+    <div class="rule-ico"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="10"/><polyline points="12 6 12 12 16 14"/></svg></div>
+    <div class="rule-text">
+      <strong>
+        <span data-lang="it" class="show">Check-in 15:00 · Check-out 10:30</span>
+        <span data-lang="en">Check-in 3 PM · Check-out 10:30 AM</span>
+        <span data-lang="es">Check-in 15:00 · Check-out 10:30</span>
+      </strong>
+      <span class="rt">
+        <span data-lang="it" class="show">Lascia le chiavi sul tavolo della cucina</span>
+        <span data-lang="en">Leave the keys on the kitchen table</span>
+        <span data-lang="es">Deja las llaves en la mesa de la cocina</span>
+      </span>
+    </div>
+  </div>
+  <div class="rule">
+    <div class="rule-ico"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="10"/><path d="M9 11l3 3 6-6"/></svg></div>
+    <div class="rule-text">
+      <strong>
+        <span data-lang="it" class="show">Silenzio dalle 23 alle 8</span>
+        <span data-lang="en">Quiet hours 11 PM — 8 AM</span>
+        <span data-lang="es">Silencio de 23:00 a 8:00</span>
+      </strong>
+      <span class="rt">
+        <span data-lang="it" class="show">Rispetto dei vicini, niente feste</span>
+        <span data-lang="en">Respect neighbors, no parties</span>
+        <span data-lang="es">Respeta a los vecinos, sin fiestas</span>
+      </span>
+    </div>
+  </div>
+  <div class="rule">
+    <div class="rule-ico"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M18 8a6 6 0 0 0-12 0c0 7-3 9-3 9h18s-3-2-3-9"/><line x1="2" y1="2" x2="22" y2="22"/></svg></div>
+    <div class="rule-text">
+      <strong>
+        <span data-lang="it" class="show">Vietato fumare</span>
+        <span data-lang="en">No smoking</span>
+        <span data-lang="es">No fumar</span>
+      </strong>
+      <span class="rt">
+        <span data-lang="it" class="show">Permesso solo sul balcone, con posacenere</span>
+        <span data-lang="en">Allowed on balcony only, with ashtray</span>
+        <span data-lang="es">Permitido solo en balcón, con cenicero</span>
+      </span>
+    </div>
+  </div>
+  <div class="rule">
+    <div class="rule-ico"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="11" cy="11" r="8"/><line x1="4.35" y1="4.35" x2="17.65" y2="17.65"/></svg></div>
+    <div class="rule-text">
+      <strong>
+        <span data-lang="it" class="show">No animali</span>
+        <span data-lang="en">No pets</span>
+        <span data-lang="es">Sin mascotas</span>
+      </strong>
+      <span class="rt">
+        <span data-lang="it" class="show">Politica della struttura, ci dispiace</span>
+        <span data-lang="en">Property policy, sorry</span>
+        <span data-lang="es">Política de la casa, lo sentimos</span>
+      </span>
+    </div>
+  </div>
+  <div class="rule">
+    <div class="rule-ico"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M12 2v20M2 12h20"/></svg></div>
+    <div class="rule-text">
+      <strong>
+        <span data-lang="it" class="show">Climatizzazione</span>
+        <span data-lang="en">Air conditioning</span>
+        <span data-lang="es">Aire acondicionado</span>
+      </strong>
+      <span class="rt">
+        <span data-lang="it" class="show">Solo in alcune stanze. Spegnere quando esci</span>
+        <span data-lang="en">In some rooms only. Turn off when leaving</span>
+        <span data-lang="es">Solo en algunas habitaciones. Apagar al salir</span>
+      </span>
+    </div>
+  </div>
+  <div class="rule">
+    <div class="rule-ico"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M21 11.5a8.38 8.38 0 0 1-.9 3.8 8.5 8.5 0 0 1-7.6 4.7 8.38 8.38 0 0 1-3.8-.9L3 21l1.9-5.7a8.38 8.38 0 0 1-.9-3.8 8.5 8.5 0 0 1 4.7-7.6 8.38 8.38 0 0 1 3.8-.9h.5a8.48 8.48 0 0 1 8 8v.5z"/></svg></div>
+    <div class="rule-text">
+      <strong>
+        <span data-lang="it" class="show">Lingue parlate</span>
+        <span data-lang="en">Languages spoken</span>
+        <span data-lang="es">Idiomas hablados</span>
+      </strong>
+      <span class="rt">
+        <span data-lang="it" class="show">Italiano, inglese, spagnolo via WhatsApp</span>
+        <span data-lang="en">Italian, English, Spanish via WhatsApp</span>
+        <span data-lang="es">Italiano, inglés, español por WhatsApp</span>
+      </span>
+    </div>
+  </div>
+</div>
+
+<!-- RACCOLTA DIFFERENZIATA -->
+<div class="section">
+  <div class="section-head">
+    <h2>
+      <span data-lang="it" class="show">Raccolta differenziata</span>
+      <span data-lang="en">Waste sorting</span>
+      <span data-lang="es">Reciclaje</span>
+    </h2>
+    <span class="num">— 09</span>
+  </div>
+  <p class="section-desc">
+    <span data-lang="it" class="show">A Palermo la raccolta è obbligatoria. Trovi i sacchetti colorati sotto il lavello.</span>
+    <span data-lang="en">Sorting is mandatory in Palermo. Colored bags are under the sink.</span>
+    <span data-lang="es">El reciclaje es obligatorio en Palermo. Las bolsas de colores están bajo el fregadero.</span>
+  </p>
+</div>
+<div class="recycling">
+  <div class="recycling-grid">
+    <div class="rec-item">
+      <div class="rec-color rec-yellow"></div>
+      <div class="rec-item-text">
+        <strong>
+          <span data-lang="it" class="show">Plastica & metalli</span>
+          <span data-lang="en">Plastic & metal</span>
+          <span data-lang="es">Plástico & metal</span>
+        </strong>
+        <span class="rsub">
+          <span data-lang="it" class="show">Bottiglie, lattine</span>
+          <span data-lang="en">Bottles, cans</span>
+          <span data-lang="es">Botellas, latas</span>
+        </span>
+      </div>
+    </div>
+    <div class="rec-item">
+      <div class="rec-color rec-blue"></div>
+      <div class="rec-item-text">
+        <strong>
+          <span data-lang="it" class="show">Carta</span>
+          <span data-lang="en">Paper</span>
+          <span data-lang="es">Papel</span>
+        </strong>
+        <span class="rsub">
+          <span data-lang="it" class="show">Cartoni, giornali</span>
+          <span data-lang="en">Cardboard, newspapers</span>
+          <span data-lang="es">Cartón, periódicos</span>
+        </span>
+      </div>
+    </div>
+    <div class="rec-item">
+      <div class="rec-color rec-green"></div>
+      <div class="rec-item-text">
+        <strong>
+          <span data-lang="it" class="show">Vetro</span>
+          <span data-lang="en">Glass</span>
+          <span data-lang="es">Vidrio</span>
+        </strong>
+        <span class="rsub">
+          <span data-lang="it" class="show">Bottiglie, barattoli</span>
+          <span data-lang="en">Bottles, jars</span>
+          <span data-lang="es">Botellas, frascos</span>
+        </span>
+      </div>
+    </div>
+    <div class="rec-item">
+      <div class="rec-color rec-brown"></div>
+      <div class="rec-item-text">
+        <strong>
+          <span data-lang="it" class="show">Umido</span>
+          <span data-lang="en">Organic</span>
+          <span data-lang="es">Orgánico</span>
+        </strong>
+        <span class="rsub">
+          <span data-lang="it" class="show">Avanzi cibo</span>
+          <span data-lang="en">Food scraps</span>
+          <span data-lang="es">Restos comida</span>
+        </span>
+      </div>
+    </div>
+  </div>
+  <div class="rec-schedule">
+    <strong>
+      <span data-lang="it" class="show">📅 Calendario porta a porta</span>
+      <span data-lang="en">📅 Door-to-door schedule</span>
+      <span data-lang="es">📅 Calendario puerta a puerta</span>
+    </strong>
+    <span data-lang="it" class="show">Lun: plastica · Mar: umido · Mer: carta · Gio: umido · Ven: vetro · Sab: indifferenziato</span>
+    <span data-lang="en">Mon: plastic · Tue: organic · Wed: paper · Thu: organic · Fri: glass · Sat: general waste</span>
+    <span data-lang="es">Lun: plástico · Mar: orgánico · Mié: papel · Jue: orgánico · Vie: vidrio · Sáb: resto</span>
+  </div>
+</div>
+
+<!-- EMERGENCY -->
+<div class="emergency">
+  <h3>
+    <span data-lang="it" class="show">In caso di necessità</span>
+    <span data-lang="en">In case of need</span>
+    <span data-lang="es">En caso de emergencia</span>
+  </h3>
+  <p>
+    <span data-lang="it" class="show">L'host risponde 7/7 su WhatsApp. Per emergenze chiama il 112.</span>
+    <span data-lang="en">The host replies 7/7 on WhatsApp. For emergencies call 112.</span>
+    <span data-lang="es">El anfitrión responde 7/7 por WhatsApp. Para emergencias llama al 112.</span>
+  </p>
+  <div class="em-grid">
+    <a class="em-btn" href="tel:+3900000000000">
+      <span class="em-label">Host</span>
+      <span class="em-num">+39 000 000 0000</span>
+    </a>
+    <a class="em-btn" href="tel:112">
+      <span class="em-label">
+        <span data-lang="it" class="show">Emergenze</span>
+        <span data-lang="en">Emergency</span>
+        <span data-lang="es">Emergencias</span>
+      </span>
+      <span class="em-num">112</span>
+    </a>
+    <a class="em-btn" href="tel:118">
+      <span class="em-label">
+        <span data-lang="it" class="show">Soccorso medico</span>
+        <span data-lang="en">Medical</span>
+        <span data-lang="es">Médico</span>
+      </span>
+      <span class="em-num">118</span>
+    </a>
+    <a class="em-btn" href="tel:115">
+      <span class="em-label">
+        <span data-lang="it" class="show">Vigili del fuoco</span>
+        <span data-lang="en">Fire dept.</span>
+        <span data-lang="es">Bomberos</span>
+      </span>
+      <span class="em-num">115</span>
+    </a>
+  </div>
+</div>
+
+<!-- FAQ -->
+<div class="section">
+  <div class="section-head">
+    <h2>FAQ</h2>
+    <span class="num">— 10</span>
+  </div>
+</div>
+<div class="faq">
+  <div class="faq-item">
+    <div class="faq-q">
+      <span>
+        <span data-lang="it" class="show">Si può deposito bagagli prima del check-in?</span>
+        <span data-lang="en">Can I store luggage before check-in?</span>
+        <span data-lang="es">¿Puedo dejar el equipaje antes del check-in?</span>
+      </span>
+      <span class="toggle">+</span>
+    </div>
+    <div class="faq-a">
+      <span data-lang="it" class="show">Sì, possibile su richiesta. Scrivici su WhatsApp il giorno prima per organizzare.</span>
+      <span data-lang="en">Yes, available on request. Message us on WhatsApp the day before to arrange.</span>
+      <span data-lang="es">Sí, disponible bajo petición. Escríbenos por WhatsApp el día anterior para organizar.</span>
+    </div>
+  </div>
+  <div class="faq-item">
+    <div class="faq-q">
+      <span>
+        <span data-lang="it" class="show">L'acqua del rubinetto è potabile?</span>
+        <span data-lang="en">Is tap water drinkable?</span>
+        <span data-lang="es">¿Se puede beber el agua del grifo?</span>
+      </span>
+      <span class="toggle">+</span>
+    </div>
+    <div class="faq-a">
+      <span data-lang="it" class="show">Sì, l'acqua è potabile, ma molti palermitani preferiscono quella in bottiglia per il sapore. Trovi 2 bottiglie d'acqua di benvenuto in frigo.</span>
+      <span data-lang="en">Yes, tap water is drinkable, but many locals prefer bottled water for taste. 2 welcome water bottles in the fridge.</span>
+      <span data-lang="es">Sí, el agua es potable, pero muchos prefieren la embotellada por el sabor. 2 botellas de bienvenida en la nevera.</span>
+    </div>
+  </div>
+  <div class="faq-item">
+    <div class="faq-q">
+      <span>
+        <span data-lang="it" class="show">Il quartiere Kalsa è sicuro?</span>
+        <span data-lang="en">Is the Kalsa district safe?</span>
+        <span data-lang="es">¿Es seguro el barrio Kalsa?</span>
+      </span>
+      <span class="toggle">+</span>
+    </div>
+    <div class="faq-a">
+      <span data-lang="it" class="show">Sì, oggi è una delle zone più vive e turistiche di Palermo. Le solite accortezze contro borseggiatori nei mercati e mezzi pubblici. Evitare vicoli isolati a tarda notte.</span>
+      <span data-lang="en">Yes, today it's one of Palermo's liveliest and most touristic areas. Standard caution against pickpockets in markets and public transport. Avoid isolated alleys late at night.</span>
+      <span data-lang="es">Sí, hoy es una de las zonas más animadas y turísticas de Palermo. Precaución estándar con carteristas en mercados y transporte público. Evitar callejones aislados de noche.</span>
+    </div>
+  </div>
+  <div class="faq-item">
+    <div class="faq-q">
+      <span>
+        <span data-lang="it" class="show">Cosa devo assolutamente assaggiare?</span>
+        <span data-lang="en">What should I absolutely try?</span>
+        <span data-lang="es">¿Qué debo probar sí o sí?</span>
+      </span>
+      <span class="toggle">+</span>
+    </div>
+    <div class="faq-a">
+      <span data-lang="it" class="show">Arancina (mai arancino a Palermo!), pane con la milza, sfincione, panelle, cannoli ricotta, granita con brioche al mattino, caponata, pasta con le sarde.</span>
+      <span data-lang="en">Arancina (never arancino in Palermo!), spleen sandwich, sfincione, panelle, ricotta cannoli, granita with brioche at breakfast, caponata, pasta with sardines.</span>
+      <span data-lang="es">Arancina (¡nunca arancino en Palermo!), pan con bazo, sfincione, panelle, cannoli de ricotta, granita con brioche al desayuno, caponata, pasta con sardinas.</span>
+    </div>
+  </div>
+  <div class="faq-item">
+    <div class="faq-q">
+      <span>
+        <span data-lang="it" class="show">Posso arrivare in macchina?</span>
+        <span data-lang="en">Can I arrive by car?</span>
+        <span data-lang="es">¿Puedo llegar en coche?</span>
+      </span>
+      <span class="toggle">+</span>
+    </div>
+    <div class="faq-a">
+      <span data-lang="it" class="show">Sì, ma la zona è ZTL (zona traffico limitato) feriali 8-20. Per scaricare i bagagli puoi entrare brevemente. Parcheggio Foro Italico custodito è la migliore opzione (€10-15/24h).</span>
+      <span data-lang="en">Yes, but the area is ZTL (limited traffic zone) weekdays 8 AM-8 PM. You can briefly enter to unload luggage. Guarded Foro Italico parking is the best option (€10-15/24h).</span>
+      <span data-lang="es">Sí, pero la zona es ZTL (zona de tráfico limitado) días laborables 8-20h. Puedes entrar brevemente para descargar. Aparcamiento Foro Italico es la mejor opción (€10-15/24h).</span>
+    </div>
+  </div>
+  <div class="faq-item">
+    <div class="faq-q">
+      <span>
+        <span data-lang="it" class="show">Come funziona la lavatrice?</span>
+        <span data-lang="en">How does the washing machine work?</span>
+        <span data-lang="es">¿Cómo funciona la lavadora?</span>
+      </span>
+      <span class="toggle">+</span>
+    </div>
+    <div class="faq-a">
+      <span data-lang="it" class="show">Nel ripostiglio, accanto al bagno principale. Detersivo nel mobiletto sopra. Ciclo rapido 30°C in 30 min. Stendipanni sul balcone.</span>
+      <span data-lang="en">In the utility room, next to the main bathroom. Detergent in the cabinet above. Quick cycle 30°C in 30 min. Drying rack on the balcony.</span>
+      <span data-lang="es">En el cuarto de servicio, junto al baño principal. Detergente en el armario arriba. Ciclo rápido 30°C en 30 min. Tendedero en el balcón.</span>
+    </div>
+  </div>
+</div>
+
+<!-- REVIEW CTA -->
+<div class="section">
+  <div class="section-head">
+    <h2>
+      <span data-lang="it" class="show">Lascia una recensione</span>
+      <span data-lang="en">Leave a review</span>
+      <span data-lang="es">Deja una reseña</span>
+    </h2>
+    <span class="num">— 11</span>
+  </div>
+</div>
+<div class="review">
+  <div class="stars-big">★ ★ ★ ★ ★</div>
+  <h3>
+    <span data-lang="it" class="show">Ti è piaciuto Kala Flat?</span>
+    <span data-lang="en">Enjoyed Kala Flat?</span>
+    <span data-lang="es">¿Te ha gustado Kala Flat?</span>
+  </h3>
+  <p>
+    <span data-lang="it" class="show">Una tua recensione fa la differenza. Ci aiuta a continuare a offrire un'esperienza speciale ai prossimi ospiti.</span>
+    <span data-lang="en">Your review makes a difference. It helps us keep offering a special experience to future guests.</span>
+    <span data-lang="es">Tu reseña marca la diferencia. Nos ayuda a seguir ofreciendo una experiencia especial a los próximos huéspedes.</span>
+  </p>
+  <div class="review-btns">
+    <a href="https://www.booking.com/hotel/it/kala-flat-by-holiday-world.html">Booking</a>
+    <a href="https://www.airbnb.com">Airbnb</a>
+    <a href="https://www.google.com/search?q=kala+flat+holiday+world+palermo">Google</a>
+  </div>
+</div>
+
+<!-- FOOTER -->
+<div class="footer">
+  Kala Flat by Holiday World<br>
+  Palermo · Kalsa<br>
+  <span data-lang="it" class="show">Buon soggiorno 🧡</span>
+  <span data-lang="en">Enjoy your stay 🧡</span>
+  <span data-lang="es">Disfruta tu estancia 🧡</span>
+</div>
+
+<!-- WHATSAPP STICKY -->
+<a class="whatsapp-cta" href="https://wa.me/3900000000000?text=Ciao!%20Ho%20bisogno%20di%20aiuto%20al%20Kala%20Flat">
+  <svg viewBox="0 0 24 24" fill="currentColor"><path d="M17.5 14.4c-.3-.1-1.8-.9-2-1-.3-.1-.5-.1-.7.1-.2.3-.7 1-.9 1.2-.2.2-.3.2-.6.1-.3-.1-1.3-.5-2.4-1.5-.9-.8-1.5-1.8-1.7-2.1-.2-.3 0-.5.1-.6.1-.1.3-.3.4-.5.1-.2.2-.3.3-.5.1-.2 0-.4 0-.5 0-.1-.7-1.6-.9-2.2-.2-.6-.5-.5-.7-.5h-.6c-.2 0-.5.1-.8.4-.3.3-1 1-1 2.4 0 1.4 1 2.8 1.2 3 .1.2 2 3 4.8 4.2.7.3 1.2.5 1.6.6.7.2 1.3.2 1.8.1.5-.1 1.7-.7 2-1.4.2-.7.2-1.2.2-1.4-.1-.2-.3-.3-.6-.4zM12 2C6.5 2 2 6.5 2 12c0 1.8.5 3.5 1.3 5L2 22l5.2-1.4c1.4.8 3.1 1.2 4.8 1.2 5.5 0 10-4.5 10-10S17.5 2 12 2z"/></svg>
+  <span data-lang="it" class="show">Hai bisogno di aiuto?</span>
+  <span data-lang="en">Need help?</span>
+  <span data-lang="es">¿Necesitas ayuda?</span>
+</a>
+
+<script>
+function setLang(lang){
+  document.documentElement.lang = lang;
+  document.querySelectorAll('[data-lang]').forEach(el=>{
+    el.classList.toggle('show', el.dataset.lang === lang);
+  });
+  document.querySelectorAll('.lang-btn').forEach(b=>{
+    b.classList.toggle('active', b.dataset.setLang === lang);
+  });
+  try{ localStorage.setItem('guideLang', lang); }catch(e){}
+}
+
+document.querySelectorAll('.lang-btn').forEach(btn=>{
+  btn.addEventListener('click', ()=> setLang(btn.dataset.setLang));
+});
+
+try{
+  const saved = localStorage.getItem('guideLang');
+  if(saved && ['it','en','es'].includes(saved)){
+    setLang(saved);
+  } else {
+    const browserLang = (navigator.language || 'it').slice(0,2);
+    if(['en','es'].includes(browserLang)) setLang(browserLang);
+  }
+}catch(e){}
+
+function copyPass(){
+  const text = document.getElementById('wifipass').innerText;
+  navigator.clipboard.writeText(text);
+  const btn = document.querySelector('.copy-btn');
+  const original = btn.innerHTML;
+  btn.innerHTML = '✓';
+  btn.style.background = '#10b981';
+  btn.style.color = 'white';
+  setTimeout(()=>{btn.innerHTML=original;btn.style.background='';btn.style.color=''},1800);
+}
+
+document.querySelectorAll('.faq-q').forEach(q=>{
+  q.addEventListener('click', ()=>{
+    q.parentElement.classList.toggle('open');
+  });
+});
+
+document.querySelectorAll('a[href^="#"]').forEach(a=>{
+  a.addEventListener('click',e=>{
+    const id = a.getAttribute('href');
+    if(id.length>1){
+      e.preventDefault();
+      const el = document.querySelector(id);
+      if(el) el.scrollIntoView({behavior:'smooth',block:'start'});
+    }
+  });
+});
+</script>
+
+</body>
+</html>
